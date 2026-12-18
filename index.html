@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Preethi • Dec 20 | From Yuvan Raj</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Canvas (Floating Petals & Starlight) -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Background Audio Element (Munbe Vaa) -->
+  <audio id="bg-music" src="audio/munbe-vaa.mp3" loop preload="auto"></audio>
+  <input type="file" id="audio-file-input" accept="audio/*" hidden />
+
+  <!-- Persistent Floating Music Player -->
+  <aside id="music-player" class="music-player" aria-label="Background music player">
+    <button id="music-toggle-btn" class="music-disc-btn" type="button" title="Play / Pause Munbe Vaa">
+      <span class="vinyl-disc" id="vinyl-disc">
+        <span class="vinyl-center"></span>
+      </span>
+    </button>
+    <div class="music-meta">
+      <div class="music-title-row">
+        <span class="music-title">Munbe Vaa</span>
+        <span class="equalizer" id="equalizer" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+      </div>
+      <p class="music-subtitle" id="music-status-text">Tap disc to play our song ♪</p>
+      <div class="music-controls-row">
+        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7" aria-label="Volume" />
+        <button id="pick-audio-btn" class="pick-audio-btn hidden" type="button">Load MP3</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- GATE 1: COUNTDOWN LOCK SCREEN (Until Dec 20) -->
+  <section id="timer-gate" class="gate-screen active" aria-labelledby="timer-heading">
+    <div class="gate-card glass-card">
+      <div class="wax-seal" aria-hidden="true">P &amp; Y</div>
+      <p class="eyebrow">20 December • Something Special Awaits</p>
+      <h1 id="timer-heading" class="serif-title">Wait pannu, Preethi...</h1>
+      <p class="gate-desc">
+        Un birthday-kaaga Yuvan Raj oru chinna ulagam ready panni vechirukaan.
+        Dec 20 midnight 12:00 AM aagura varaikum konjam porumaiya iru di Darling ❤️
+      </p>
+
+      <div class="countdown-grid" role="timer" aria-live="polite">
+        <div class="time-box">
+          <span class="time-value" id="cd-days">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-box">
+          <span class="time-value" id="cd-hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-box">
+          <span class="time-value" id="cd-minutes">00</span>
+          <span class="time-label">Mins</span>
+        </div>
+        <div class="time-sep">:</div>
+        <div class="time-box">
+          <span class="time-value" id="cd-seconds">00</span>
+          <span class="time-label">Secs</span>
+        </div>
+      </div>
+
+      <div class="gate-actions">
+        <button id="timer-play-song-btn" class="btn-primary" type="button">
+          Play "Munbe Vaa" While Waiting ♪
+        </button>
+      </div>
+
+      <div class="preview-bar">
+        <button id="open-preview-modal-btn" class="text-link-btn" type="button">
+          Yuvan's Creator Preview
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Creator Preview Modal (for Yuvan to test before Dec 20) -->
+  <div id="preview-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title">
+    <div class="modal-card glass-card">
+      <h2 id="preview-modal-title" class="serif-subtitle">Yuvan's Preview Access</h2>
+      <p class="modal-desc">Enter your creator PIN to bypass the Dec 20 countdown and test the website right now.</p>
+      <form id="preview-form" class="inline-form">
+        <input id="preview-pin-input" type="password" placeholder="Creator PIN" autocomplete="off" required />
+        <div class="modal-btn-row">
+          <button type="submit" class="btn-primary">Unlock Preview</button>
+          <button type="button" id="close-preview-modal-btn" class="btn-ghost">Cancel</button>
+        </div>
+      </form>
+      <p id="preview-error" class="error-msg" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- GATE 2: SECRET PASSWORD LOCK SCREEN -->
+  <section id="password-gate" class="gate-screen" aria-labelledby="password-heading">
+    <div class="gate-card glass-card">
+      <div class="wax-seal seal-glow" aria-hidden="true">❤️</div>
+      <p class="eyebrow">It's Your Day • 20 December</p>
+      <h1 id="password-heading" class="serif-title">Happy Birthday, Preethi!</h1>
+      <p class="gate-desc">
+        Unakkaga Yuvan Raj eludhuna oru secret letter ulla iruku.
+        Namma secret password-a type panni unlock pannu di azhagi ✨
+      </p>
+
+      <form id="password-form" class="password-form">
+        <div class="input-wrap">
+          <input
+            id="secret-password-input"
+            type="password"
+            placeholder="Enter secret password..."
+            autocomplete="off"
+            required
+          />
+          <button type="button" id="toggle-pw-visibility" class="eye-btn" aria-label="Show or hide password">
+            👁️
+          </button>
+        </div>
+        <button type="submit" class="btn-primary full-width">
+          Unlock My Surprise ❤️
+        </button>
+      </form>
+
+      <p id="password-error" class="error-msg" aria-live="polite"></p>
+
+      <div class="hint-box">
+        <button id="toggle-hint-btn" class="text-link-btn" type="button">Need a hint?</button>
+        <p id="hint-text" class="hint-text hidden">
+          Hint: You're My 😋
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN UNLOCKED WEBSITE -->
+  <main id="main-site" class="main-site hidden">
+    <!-- Hero Section -->
+    <header class="hero-section">
+      <div class="hero-badge">20 December • Happy Birthday Preethi</div>
+      <h1 class="hero-title">
+        En Uyire,<br />
+        <span>Preethi</span> ❤️
+      </h1>
+      <p class="hero-subtitle">
+        Unakkaga indha paatu, indha vaarthai, indha naal ellaame...<br />
+        With endless love, <strong>Yuvan Raj</strong>
+      </p>
+      <div class="hero-actions">
+        <a href="#love-letter" class="btn-primary">Read My Letter For You ↓</a>
+        <button id="hero-music-btn" class="btn-ghost" type="button">♪ Munbe Vaa Playing</button>
+      </div>
+    </header>
+
+    <!-- Tanglish Love Letter Section -->
+    <section id="love-letter" class="letter-section">
+      <div class="letter-paper">
+        <div class="letter-header">
+          <span class="letter-date">Dec 20 • Midnight Note</span>
+          <span class="letter-stamp">From Yuvan Raj</span>
+        </div>
+
+        <h2 class="letter-salutation">Hey En Chella Preethi,</h2>
+
+        <div class="letter-body">
+          <p>
+            Happy Birthday di en Darling! 🎉❤️ Inniku un birthday, aana nijamave ennaku thaan romba periya celebration maari iruku... because nee en life-la vandhadhu thaan enakku kedaicha best gift. Epdi start panrathunu therila, aana manasula irukkuradha appadiye un kitta pesura maari eludhuren.
+          </p>
+
+          <p>
+            First-uh <strong>un kural (voice)</strong> pathi sollanum di... Eppo nee call panni "hello" nu solriyo, illa thookathula konjam low-ah, sleepy-ah pesuriyo, appo en mind-la irukkura ella stress-um oru second-la poirum. Nee sirikkum podhu kekkura andha chinna sound irukke, adhu enaku oru addictive song maari. Evlo naal aanalum, evlo thooram irundhaalum, un voice kettu thaan enaku nimmathiye varudhu.
+          </p>
+
+          <p>
+            Adhukappuram <strong>un vaasanai (smell)</strong>... Nijama solren Preethi, nee en pakkathula vandhu nikkum podhu illa nee enna hug pannum podhu varra andha smell irukke — adhu verum perfume illa, adhu nee! Un kooda irundhuttu veetuku vandha appuram kooda, en shirt-la illa en manasula andha vaasanai appadiye ottittu irukum. Un smell kooda ennaku oru "home" feel tharudhu di.
+          </p>
+
+          <p>
+            Aiyo, <strong>un kannu (eyes)</strong> pathi pesaama irukka mudiyadhu! Nee pesuradhuku munnadiye un kannu ellaathaiyum sollidum. Nee kovama paakum podhum sari, vetka pattu keela paakum podhum sari, illa enna romba love-oda paakum podhum sari... andha kannula oru magic iruku di. Un kanna paathutte naan evlo neram venaalum pesama ukkandhutu iruppen. Adhula naan full-ah tholanjupoven.
+          </p>
+
+          <p>
+            And <strong>un udhadu (lips)</strong>... Nee cute-ah sirikkum podhu andha curve-um, konjam kovathula illa chinna demand-la pout pannum podhu irukkura alagum — seri adhukku mela sonna nee romba blush aagiduva 🙈💋 Aana unmai enna na, un lips-la irukura andha soft smile-ah paaka thaan naan ella naalum aasapaduven. Adhu eppovum enna paathu sirichitte irukanum.
+          </p>
+
+          <p>
+            Un mudi kalainju irukura azhagu, nee thevaiyillama podra chinna chinna sandai, en mela nee kaatura andha care, ellathukkum mela nee neeya irukura andha azhagu — idhu ellaame enaku uyir di. Enna nadandhaalum, epdi irundhaalum, indha Yuvan Raj eppovum un kooda, un kaiya pudichittu, un pakkathula iruppen.
+          </p>
+
+          <p>
+            Inniku un naal. Romba santhoshama iru, sirichitte iru, un ella dreams-um nadakkanum nu naan eppovum pray pannuven. Love you beyond words, Preethi! ❤️
+          </p>
+        </div>
+
+        <div class="letter-signoff">
+          <p>Endrendrum unnoda,</p>
+          <p class="signature">Yuvan Raj ❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sensory Cards: Tap to Reveal Little Notes -->
+    <section class="sensory-section">
+      <div class="section-head">
+        <p class="eyebrow">Little Obsessions</p>
+        <h2 class="serif-title">Things I Adore About You</h2>
+        <p class="section-sub">Tap each card to open a secret note, Preethi ✨</p>
+      </div>
+
+      <div class="cards-grid">
+        <button class="trait-card" type="button" data-trait="voice">
+          <div class="trait-front">
+            <span class="trait-icon">🎙️</span>
+            <h3>Un Kural</h3>
+            <span class="tap-hint">Tap to read</span>
+          </div>
+          <div class="trait-back">
+            <p>"Un sleepy voice-um, nee 'Yuvan' nu kooppudura andha azhagum — en favorite sound in the whole world."</p>
+          </div>
+        </button>
+
+        <button class="trait-card" type="button" data-trait="smell">
+          <div class="trait-front">
+            <span class="trait-icon">🌸</span>
+            <h3>Un Vaasanai</h3>
+            <span class="tap-hint">Tap to read</span>
+          </div>
+          <div class="trait-back">
+            <p>"Nee pakkathula vandhale podhum, andha warm scent enna instant-ah calm pannidum. Pure comfort di nee."</p>
+          </div>
+        </button>
+
+        <button class="trait-card" type="button" data-trait="eyes">
+          <div class="trait-front">
+            <span class="trait-icon">👀</span>
+            <h3>Un Kannu</h3>
+            <span class="tap-hint">Tap to read</span>
+          </div>
+          <div class="trait-back">
+            <p>"Un kannu pesura baashai vera yaarukum puriyadhu... andha sparkle paaka paaka aasaiya iruku."</p>
+          </div>
+        </button>
+
+        <button class="trait-card" type="button" data-trait="lips">
+          <div class="trait-front">
+            <span class="trait-icon">💋</span>
+            <h3>Un Udhadu</h3>
+            <span class="tap-hint">Tap to read</span>
+          </div>
+          <div class="trait-back">
+            <p>"Kovathula pout panrathum, sirikkum podhu malarura andha lips-um... en heart-ah thirudiduchu di."</p>
+          </div>
+        </button>
+
+        <button class="trait-card" type="button" data-trait="smile">
+          <div class="trait-front">
+            <span class="trait-icon">😊</span>
+            <h3>Un Sirippu</h3>
+            <span class="tap-hint">Tap to read</span>
+          </div>
+          <div class="trait-back">
+            <p>"Nee siricha podhum, en life-la irukkura ella problems-um chinnadha poidum. Eppovum sirichitte iru."</p>
+          </div>
+        </button>
+
+        <button class="trait-card" type="button" data-trait="presence">
+          <div class="trait-front">
+            <span class="trait-icon">🤍</span>
+            <h3>Un Manasu</h3>
+            <span class="tap-hint">Tap to read</span>
+          </div>
+          <div class="trait-back">
+            <p>"Velila konjam gethu kaatinalum, ulla nee evlo soft-nu enakku theriyum. Adhaan enaku romba pudikum."</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Tic Tac Toe Game (Win to Reveal Surprise Image) -->
+    <section id="tic-tac-toe-section" class="game-section">
+      <div class="game-card glass-card">
+        <p class="eyebrow">Play &amp; Win A Surprise</p>
+        <h2 class="serif-title">Tic Tac Toe</h2>
+        <p class="section-sub">You're ❤️ &amp; Yuvan is ⭕ — Jeicha oru surprise iruku Darling 😉</p>
+
+        <p id="ttt-status" class="ttt-status">Your turn! Tap any box ❤️</p>
+
+        <div id="ttt-board" class="ttt-board" role="grid" aria-label="Tic Tac Toe board">
+          <button class="ttt-cell" type="button" data-index="0" aria-label="Cell 1"></button>
+          <button class="ttt-cell" type="button" data-index="1" aria-label="Cell 2"></button>
+          <button class="ttt-cell" type="button" data-index="2" aria-label="Cell 3"></button>
+          <button class="ttt-cell" type="button" data-index="3" aria-label="Cell 4"></button>
+          <button class="ttt-cell" type="button" data-index="4" aria-label="Cell 5"></button>
+          <button class="ttt-cell" type="button" data-index="5" aria-label="Cell 6"></button>
+          <button class="ttt-cell" type="button" data-index="6" aria-label="Cell 7"></button>
+          <button class="ttt-cell" type="button" data-index="7" aria-label="Cell 8"></button>
+          <button class="ttt-cell" type="button" data-index="8" aria-label="Cell 9"></button>
+        </div>
+
+        <button id="ttt-reset-btn" class="btn-ghost ttt-reset-btn" type="button">Play Again ↻</button>
+
+        <div id="ttt-prize-box" class="ttt-prize-box hidden">
+          <p class="ttt-prize-title">You won, Preethi! ❤️ Indha surprise unakkaga:</p>
+          <div class="ttt-image-frame">
+            <img id="ttt-prize-image" alt="Winner surprise for Preethi" />
+            <div id="ttt-image-fallback" class="ttt-image-fallback hidden">
+              <p>Add <code>images/winner-surprise.jpg</code> (or <code>.png</code>) or pick a photo to preview:</p>
+              <button id="ttt-pick-image-btn" class="btn-primary" type="button">Select Surprise Image 🖼️</button>
+              <input id="ttt-image-input" type="file" accept="image/*" hidden />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Birthday Wish Finale -->
+    <section class="finale-section">
+      <div class="finale-card glass-card">
+        <div class="candle-stage" id="candle-stage">
+          <div class="cake-emoji" aria-hidden="true">🎂</div>
+          <div class="flame" id="candle-flame" aria-hidden="true"></div>
+        </div>
+        <h2 class="serif-title">Make a Birthday Wish, Preethi</h2>
+        <p class="gate-desc">
+          Kannai mooditu oru aasai nenaichukko... appuram keela irukura button-a tap pannu!
+        </p>
+        <button id="wish-btn" class="btn-primary" type="button">
+          Blow the Candle &amp; Accept My Hug ❤️
+        </button>
+        <p id="wish-response" class="wish-response hidden">
+          Wish granted in advance, Darling! 🥳✨ Happy Birthday once again — Forever yours, Yuvan Raj ❤️
+        </p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>Made with love by <strong>Yuvan Raj</strong> exclusively for <strong>Preethi</strong> • Dec 20</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
